@@ -2,6 +2,8 @@ package com.securityapp.controller;
 
 import com.securityapp.model.User;
 import com.securityapp.service.AuthService;
+import com.securityapp.service.DetectionService;
+import com.securityapp.service.LogService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,6 +17,8 @@ import java.io.IOException;
 public class LoginServlet extends HttpServlet {
 
     private final AuthService authService = new AuthService();
+    private final LogService logService = new LogService();
+    private final DetectionService detectionService = new DetectionService();
 
     /** Affiche le formulaire, ou renvoie vers le tableau de bord si déjà connecté. */
     @Override
@@ -39,9 +43,11 @@ public class LoginServlet extends HttpServlet {
 
         User user = authService.login(username, password);
 
-        // ETAPE 4 (Imane) : enregistrer la tentative et lancer la détection
-        // logService.enregistrerTentative(username, ip, user != null);
-        // if (user == null) detectionService.analyser(ip);
+        // Enregistre chaque tentative ; en cas d'échec, lance la détection sur cette IP
+        logService.enregistrerTentative(username, ip, user != null);
+        if (user == null) {
+            detectionService.analyser(ip);
+        }
 
         if (user != null) {
             // Nouvelle session à chaque connexion (évite la fixation de session)

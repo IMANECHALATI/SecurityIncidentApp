@@ -10,8 +10,8 @@
         <!-- Chaque membre décommente la ligne de son entité quand il la crée -->
         <class>com.securityapp.model.User</class>                        <!-- Youssef, étape 2 -->
         <class>com.securityapp.model.Incident</class>      <!-- Hiba, étape 3 -->
-        <!-- <class>com.securityapp.model.Log</class> -->           <!-- Imane, étape 4 -->
-        <!-- <class>com.securityapp.model.DetectionRule</class> --> <!-- Imane, étape 4 -->
+        <class>com.securityapp.model.Log</class>           <!-- Imane, étape 4 -->
+        <class>com.securityapp.model.DetectionRule</class> <!-- Imane, étape 4 -->
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
